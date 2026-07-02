@@ -1,0 +1,686 @@
+/* ============================================ */
+/* VARIABLES Y CONFIGURACIÓN GLOBAL             */
+/* ============================================ */
+:root {
+    --blanco-marfil: #faf6f0;
+    --dorado: #c9a96e;
+    --dorado-claro: #e8d5b5;
+    --turquesa: #5fb4b4;
+    --azul-petroleo: #2c5f5f;
+    --verde-menta: #7fb5b5;
+    --gris-claro: #f0ede8;
+    --gris-texto: #6b6b6b;
+    --sombra: rgba(0, 0, 0, 0.1);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background-color: var(--blanco-marfil);
+    color: var(--azul-petroleo);
+    overflow-x: hidden;
+}
+
+/* ============================================ */
+/* PANTALLA DE INICIO - SOBRE                  */
+/* ============================================ */
+.pantalla-inicio {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100vh;
+    background: linear-gradient(135deg, var(--blanco-marfil) 0%, #f0ece6 100%);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+    transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+.pantalla-inicio.oculto {
+    opacity: 0;
+    transform: scale(1.1);
+    pointer-events: none;
+}
+
+/* Sobre */
+.sobre-contenedor {
+    cursor: pointer;
+    text-align: center;
+    position: relative;
+    padding: 20px;
+}
+
+.sobre {
+    position: relative;
+    width: 280px;
+    height: 200px;
+    margin: 0 auto 30px;
+    perspective: 1000px;
+}
+
+.sobre-cuerpo {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 140px;
+    background: linear-gradient(180deg, var(--dorado-claro) 0%, var(--dorado) 100%);
+    border-radius: 0 0 12px 12px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 0 8px 25px var(--sombra);
+}
+
+.sobre-tapa {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 120px;
+    background: linear-gradient(180deg, var(--dorado) 0%, var(--dorado-claro) 100%);
+    clip-path: polygon(0 0, 50% 60%, 100% 0);
+    transform-origin: top;
+    transition: transform 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: 0 -4px 15px var(--sombra);
+}
+
+.sobre-abierto .sobre-tapa {
+    transform: rotateX(180deg);
+}
+
+.sobre-decoracion {
+    color: white;
+    text-align: center;
+    padding: 10px;
+}
+
+.sobre-decoracion i {
+    font-size: 24px;
+    margin: 0 8px;
+    color: var(--azul-petroleo);
+}
+
+.sobre-decoracion span {
+    font-family: 'Great Vibes', cursive;
+    font-size: 20px;
+    color: var(--azul-petroleo);
+    display: block;
+    margin: 5px 0;
+}
+
+.sobre-sombra {
+    position: absolute;
+    bottom: -20px;
+    left: 10%;
+    width: 80%;
+    height: 20px;
+    background: radial-gradient(ellipse, rgba(0,0,0,0.15) 0%, transparent 70%);
+    border-radius: 50%;
+    filter: blur(4px);
+}
+
+.texto-toca {
+    font-family: 'Poppins', sans-serif;
+    font-weight: 300;
+    color: var(--gris-texto);
+    letter-spacing: 2px;
+    animation: pulse-text 2s ease-in-out infinite;
+}
+
+@keyframes pulse-text {
+    0%, 100% { opacity: 0.6; transform: scale(1); }
+    50% { opacity: 1; transform: scale(1.05); }
+}
+
+/* Flores flotantes */
+.flores-decoracion {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    overflow: hidden;
+}
+
+.flores-decoracion i {
+    position: absolute;
+    font-size: 30px;
+    color: var(--verde-menta);
+    opacity: 0.3;
+    animation: flotar var(--d, 10s) ease-in-out infinite;
+    left: var(--x, 50%);
+    top: var(--y, 50%);
+    animation-delay: calc(var(--i, 0) * 0.5s);
+}
+
+@keyframes flotar {
+    0%, 100% {
+        transform: translateY(0px) rotate(0deg);
+    }
+    25% {
+        transform: translateY(-20px) rotate(5deg);
+    }
+    75% {
+        transform: translateY(20px) rotate(-5deg);
+    }
+}
+
+/* ============================================ */
+/* CONTENIDO PRINCIPAL                         */
+/* ============================================ */
+.contenido-principal {
+    min-height: 100vh;
+    padding-top: 20px;
+}
+
+/* ============================================ */
+/* CONTROL DE MÚSICA                          */
+/* ============================================ */
+.control-musica {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    width: 50px;
+    height: 50px;
+    background: white;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 0 4px 15px var(--sombra);
+    cursor: pointer;
+    z-index: 1000;
+    transition: all 0.3s ease;
+    border: 2px solid var(--dorado);
+}
+
+.control-musica:hover {
+    transform: scale(1.1);
+    box-shadow: 0 6px 25px var(--sombra);
+}
+
+.control-musica i {
+    font-size: 20px;
+    color: var(--dorado);
+}
+
+.control-musica.off {
+    opacity: 0.5;
+}
+
+.control-musica.off i {
+    color: var(--gris-texto);
+}
+
+/* ============================================ */
+/* SECCIONES                                  */
+/* ============================================ */
+.seccion {
+    padding: 80px 0;
+    position: relative;
+}
+
+.seccion:nth-child(even) {
+    background: white;
+}
+
+.titulo-seccion {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 700;
+    font-size: 2.5rem;
+    color: var(--azul-petroleo);
+    margin-bottom: 40px;
+    position: relative;
+    display: inline-block;
+}
+
+.titulo-seccion::after {
+    content: '';
+    position: absolute;
+    bottom: -10px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 60px;
+    height: 2px;
+    background: var(--dorado);
+}
+
+/* ============================================ */
+/* BIENVENIDA                                 */
+/* ============================================ */
+.bienvenida {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    background: linear-gradient(180deg, var(--blanco-marfil) 0%, white 100%);
+}
+
+.anillos-decorativos {
+    font-size: 28px;
+    color: var(--dorado);
+    margin-bottom: 30px;
+}
+
+.anillos-decorativos i {
+    margin: 0 15px;
+}
+
+.titulo-principal {
+    font-family: 'Great Vibes', cursive;
+    font-size: 3.5rem;
+    color: var(--azul-petroleo);
+    margin-bottom: 20px;
+}
+
+.titulo-principal .grande {
+    font-size: 4.5rem;
+}
+
+.titulo-principal .ampersand {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 3rem;
+    color: var(--dorado);
+    margin: 0 20px;
+}
+
+.fecha-boda {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.5rem;
+    color: var(--gris-texto);
+}
+
+.fecha-boda i {
+    color: var(--dorado);
+    margin-right: 10px;
+}
+
+.separador-floral {
+    font-size: 24px;
+    color: var(--dorado);
+    margin: 30px 0;
+    letter-spacing: 15px;
+}
+
+.mensaje-bienvenida {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.3rem;
+    color: var(--gris-texto);
+    line-height: 1.8;
+}
+
+/* ============================================ */
+/* CUENTA REGRESIVA                           */
+/* ============================================ */
+.cuenta-regresiva {
+    background: linear-gradient(180deg, white 0%, var(--gris-claro) 100%);
+}
+
+.contador {
+    max-width: 500px;
+    margin: 0 auto;
+}
+
+.contador-item {
+    background: white;
+    border-radius: 12px;
+    padding: 20px 10px;
+    box-shadow: 0 4px 20px var(--sombra);
+    border: 1px solid var(--dorado-claro);
+}
+
+.contador-item .numero {
+    display: block;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2.8rem;
+    font-weight: 700;
+    color: var(--azul-petroleo);
+    line-height: 1;
+}
+
+.contador-item .etiqueta {
+    font-size: 0.8rem;
+    font-weight: 300;
+    color: var(--gris-texto);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-top: 5px;
+    display: block;
+}
+
+/* ============================================ */
+/* EVENTO - INFORMACIÓN                        */
+/* ============================================ */
+.tarjeta-evento {
+    background: white;
+    border-radius: 20px;
+    padding: 40px;
+    box-shadow: 0 8px 30px var(--sombra);
+    border: 1px solid var(--gris-claro);
+}
+
+.info-evento {
+    margin-top: 20px;
+}
+
+.item-evento {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    padding: 15px 0;
+    border-bottom: 1px solid var(--gris-claro);
+}
+
+.item-evento:last-child {
+    border-bottom: none;
+}
+
+.item-evento i {
+    font-size: 24px;
+    color: var(--dorado);
+    width: 40px;
+    text-align: center;
+}
+
+.item-evento h4 {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 600;
+    font-size: 1.1rem;
+    color: var(--azul-petroleo);
+    margin: 0;
+}
+
+.item-evento p {
+    font-size: 0.95rem;
+    color: var(--gris-texto);
+    margin: 0;
+}
+
+/* ============================================ */
+/* PADRES                                     */
+/* ============================================ */
+.tarjeta-padres {
+    background: white;
+    border-radius: 16px;
+    padding: 30px 20px;
+    box-shadow: 0 4px 20px var(--sombra);
+    border: 1px solid var(--gris-claro);
+    transition: transform 0.3s ease;
+}
+
+.tarjeta-padres:hover {
+    transform: translateY(-5px);
+}
+
+.tarjeta-padres h4 {
+    font-family: 'Great Vibes', cursive;
+    font-size: 2.2rem;
+    color: var(--azul-petroleo);
+    margin-bottom: 5px;
+}
+
+.tarjeta-padres p {
+    font-size: 0.9rem;
+    color: var(--gris-texto);
+    margin: 0;
+}
+
+.nombres-padres {
+    margin-top: 15px;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.1rem;
+    color: var(--azul-petroleo);
+}
+
+.nombres-padres .ampersand {
+    color: var(--dorado);
+    margin: 0 8px;
+}
+
+/* ============================================ */
+/* PADRINOS                                   */
+/* ============================================ */
+.tarjeta-padrino {
+    background: white;
+    border-radius: 16px;
+    padding: 30px 20px;
+    box-shadow: 0 4px 20px var(--sombra);
+    border: 1px solid var(--gris-claro);
+    transition: transform 0.3s ease;
+}
+
+.tarjeta-padrino:hover {
+    transform: translateY(-5px);
+}
+
+.icono-padrino {
+    font-size: 36px;
+    color: var(--dorado);
+    margin-bottom: 15px;
+}
+
+.tarjeta-padrino h4 {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 700;
+    color: var(--azul-petroleo);
+    font-size: 1.2rem;
+}
+
+.tarjeta-padrino p {
+    font-size: 0.9rem;
+    color: var(--gris-texto);
+    margin: 0;
+}
+
+/* ============================================ */
+/* UBICACIÓN                                  */
+/* ============================================ */
+.tarjeta-ubicacion {
+    background: white;
+    border-radius: 20px;
+    padding: 40px;
+    box-shadow: 0 8px 30px var(--sombra);
+    border: 1px solid var(--gris-claro);
+}
+
+.mapa-container {
+    border-radius: 12px;
+    overflow: hidden;
+    margin-bottom: 20px;
+}
+
+.mapa-container iframe {
+    display: block;
+    min-height: 250px;
+}
+
+.direccion {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    font-size: 1.1rem;
+    color: var(--azul-petroleo);
+    margin-bottom: 20px;
+    padding: 15px;
+    background: var(--gris-claro);
+    border-radius: 10px;
+}
+
+.direccion i {
+    color: var(--dorado);
+    font-size: 20px;
+}
+
+.btn-ubicacion {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--dorado);
+    color: white;
+    padding: 12px 30px;
+    border-radius: 50px;
+    text-decoration: none;
+    font-weight: 500;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(201, 169, 110, 0.3);
+}
+
+.btn-ubicacion:hover {
+    background: var(--azul-petroleo);
+    color: white;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 25px rgba(44, 95, 95, 0.3);
+}
+
+/* ============================================ */
+/* CONFIRMACIÓN                               */
+/* ============================================ */
+.confirmacion {
+    background: linear-gradient(180deg, white 0%, var(--gris-claro) 100%);
+}
+
+.texto-confirmacion {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.2rem;
+    color: var(--gris-texto);
+    margin-bottom: 30px;
+}
+
+.btn-confirmar {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    background: #25d366;
+    color: white;
+    padding: 15px 40px;
+    border-radius: 50px;
+    text-decoration: none;
+    font-weight: 500;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(37, 211, 102, 0.3);
+}
+
+.btn-confirmar:hover {
+    background: #1da851;
+    color: white;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 25px rgba(37, 211, 102, 0.4);
+}
+
+.btn-confirmar i {
+    font-size: 24px;
+}
+
+/* ============================================ */
+/* FOOTER                                     */
+/* ============================================ */
+.footer {
+    background: var(--azul-petroleo);
+    color: white;
+    padding: 60px 20px 40px;
+    margin-top: 40px;
+}
+
+.anillos-footer {
+    font-size: 20px;
+    margin-bottom: 20px;
+}
+
+.anillos-footer i {
+    margin: 0 12px;
+}
+
+.anillos-footer i:first-child,
+.anillos-footer i:last-child {
+    color: var(--dorado);
+}
+
+.texto-footer {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.2rem;
+    opacity: 0.9;
+}
+
+.texto-footer.small {
+    font-size: 0.9rem;
+    opacity: 0.6;
+    margin-top: 10px;
+}
+
+/* ============================================ */
+/* RESPONSIVE                                 */
+/* ============================================ */
+@media (max-width: 768px) {
+    .sobre {
+        width: 220px;
+        height: 160px;
+    }
+    
+    .sobre-cuerpo {
+        height: 110px;
+    }
+    
+    .sobre-tapa {
+        height: 95px;
+    }
+    
+    .sobre-decoracion span {
+        font-size: 16px;
+    }
+    
+    .sobre-decoracion i {
+        font-size: 18px;
+    }
+    
+    .titulo-principal {
+        font-size: 2.5rem;
+    }
+    
+    .titulo-principal .grande {
+        font-size: 3.2rem;
+    }
+    
+    .titulo-principal .ampersand {
+        font-size: 2.2rem;
+        margin: 0 10px;
+    }
+    
+    .titulo-seccion {
+        font-size: 2rem;
+    }
+    
+    .contador-item .numero {
+        font-size: 2.2rem;
+    }
+    
+    .tarjeta-evento,
+    .tarjeta-ubicacion {
+        padding: 25px 20px;
+    }
+    
+    .seccion {
+        padding: 60px 0;
+    }
+    
+    .item-evento {
+        gap: 15px;
+    }
+    
+    .item-evento i {
+        font-size: 20px;
+        width: 30px;
+    }
+    
+    .flores-decoracion i {
+        font-size: 20px;
+    }
+}

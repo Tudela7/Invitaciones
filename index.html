@@ -1,0 +1,1233 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Diego & Gabriela - Boda 2026</title>
+    
+    <!-- Bootstrap 5 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cormorant+Garamond:wght@400;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- AOS - Animaciones al scroll -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    
+    <style>
+        /* ============================================ */
+        /* VARIABLES Y RESET                           */
+        /* ============================================ */
+        :root {
+            --blanco-marfil: #faf6f0;
+            --dorado: #c9a96e;
+            --dorado-claro: #e8d5b5;
+            --turquesa: #5fb4b4;
+            --azul-petroleo: #2c5f5f;
+            --verde-menta: #7fb5b5;
+            --gris-claro: #f0ede8;
+            --gris-texto: #6b6b6b;
+            --sombra: rgba(0, 0, 0, 0.1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--blanco-marfil);
+            color: var(--azul-petroleo);
+            overflow-x: hidden;
+        }
+
+        /* ============================================ */
+        /* PANTALLA DE INICIO - SOBRE                  */
+        /* ============================================ */
+        .pantalla-inicio {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100vh;
+            background: linear-gradient(135deg, var(--blanco-marfil) 0%, #f0ece6 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+
+        .pantalla-inicio.oculto {
+            opacity: 0;
+            transform: scale(1.1);
+            pointer-events: none;
+        }
+
+        .sobre-contenedor {
+            cursor: pointer;
+            text-align: center;
+            position: relative;
+            padding: 20px;
+        }
+
+        .sobre {
+            position: relative;
+            width: 280px;
+            height: 200px;
+            margin: 0 auto 30px;
+            perspective: 1000px;
+        }
+
+        .sobre-cuerpo {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 140px;
+            background: linear-gradient(180deg, var(--dorado-claro) 0%, var(--dorado) 100%);
+            border-radius: 0 0 12px 12px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            box-shadow: 0 8px 25px var(--sombra);
+            border: 2px solid var(--dorado);
+            border-top: none;
+        }
+
+        .sobre-tapa {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 120px;
+            background: linear-gradient(180deg, var(--dorado) 0%, var(--dorado-claro) 100%);
+            clip-path: polygon(0 0, 50% 70%, 100% 0);
+            transform-origin: top;
+            transition: transform 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 -4px 15px var(--sombra);
+            border: 2px solid var(--dorado);
+            border-bottom: none;
+            z-index: 2;
+        }
+
+        .sobre-abierto .sobre-tapa {
+            transform: rotateX(180deg);
+        }
+
+        .sobre-decoracion {
+            color: white;
+            text-align: center;
+            padding: 10px;
+            z-index: 1;
+            position: relative;
+        }
+
+        .sobre-decoracion i {
+            font-size: 24px;
+            margin: 0 8px;
+            color: var(--azul-petroleo);
+        }
+
+        .sobre-decoracion span {
+            font-family: 'Great Vibes', cursive;
+            font-size: 20px;
+            color: var(--azul-petroleo);
+            display: block;
+            margin: 5px 0;
+        }
+
+        .sobre-sombra {
+            position: absolute;
+            bottom: -20px;
+            left: 10%;
+            width: 80%;
+            height: 20px;
+            background: radial-gradient(ellipse, rgba(0,0,0,0.15) 0%, transparent 70%);
+            border-radius: 50%;
+            filter: blur(4px);
+        }
+
+        .texto-toca {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 300;
+            color: var(--gris-texto);
+            letter-spacing: 2px;
+            animation: pulse-text 2s ease-in-out infinite;
+            margin-top: 10px;
+        }
+
+        @keyframes pulse-text {
+            0%, 100% { opacity: 0.6; transform: scale(1); }
+            50% { opacity: 1; transform: scale(1.05); }
+        }
+
+        /* Flores flotantes */
+        .flores-decoracion {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            overflow: hidden;
+        }
+
+        .flores-decoracion i {
+            position: absolute;
+            font-size: 30px;
+            color: var(--verde-menta);
+            opacity: 0.3;
+            animation: flotar var(--d, 10s) ease-in-out infinite;
+            left: var(--x, 50%);
+            top: var(--y, 50%);
+            animation-delay: calc(var(--i, 0) * 0.5s);
+        }
+
+        @keyframes flotar {
+            0%, 100% {
+                transform: translateY(0px) rotate(0deg);
+            }
+            25% {
+                transform: translateY(-20px) rotate(5deg);
+            }
+            75% {
+                transform: translateY(20px) rotate(-5deg);
+            }
+        }
+
+        /* ============================================ */
+        /* CONTENIDO PRINCIPAL                         */
+        /* ============================================ */
+        .contenido-principal {
+            min-height: 100vh;
+            padding-top: 20px;
+        }
+
+        .d-none {
+            display: none !important;
+        }
+
+        /* ============================================ */
+        /* CONTROL DE MÚSICA                          */
+        /* ============================================ */
+        .control-musica {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            width: 50px;
+            height: 50px;
+            background: white;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            box-shadow: 0 4px 15px var(--sombra);
+            cursor: pointer;
+            z-index: 1000;
+            transition: all 0.3s ease;
+            border: 2px solid var(--dorado);
+        }
+
+        .control-musica:hover {
+            transform: scale(1.1);
+        }
+
+        .control-musica i {
+            font-size: 20px;
+            color: var(--dorado);
+        }
+
+        .control-musica.off {
+            opacity: 0.5;
+        }
+
+        .control-musica.off i {
+            color: var(--gris-texto);
+        }
+
+        /* ============================================ */
+        /* SECCIONES                                  */
+        /* ============================================ */
+        .seccion {
+            padding: 80px 0;
+            position: relative;
+        }
+
+        .seccion:nth-child(even) {
+            background: white;
+        }
+
+        .titulo-seccion {
+            font-family: 'Cormorant Garamond', serif;
+            font-weight: 700;
+            font-size: 2.5rem;
+            color: var(--azul-petroleo);
+            margin-bottom: 40px;
+            position: relative;
+            display: inline-block;
+        }
+
+        .titulo-seccion::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 2px;
+            background: var(--dorado);
+        }
+
+        /* ============================================ */
+        /* BIENVENIDA                                 */
+        /* ============================================ */
+        .bienvenida {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            background: linear-gradient(180deg, var(--blanco-marfil) 0%, white 100%);
+        }
+
+        .anillos-decorativos {
+            font-size: 28px;
+            color: var(--dorado);
+            margin-bottom: 30px;
+        }
+
+        .anillos-decorativos i {
+            margin: 0 15px;
+        }
+
+        .titulo-principal {
+            font-family: 'Great Vibes', cursive;
+            font-size: 3.5rem;
+            color: var(--azul-petroleo);
+            margin-bottom: 20px;
+        }
+
+        .titulo-principal .grande {
+            font-size: 4.5rem;
+        }
+
+        .titulo-principal .ampersand {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 3rem;
+            color: var(--dorado);
+            margin: 0 20px;
+        }
+
+        .fecha-boda {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.5rem;
+            color: var(--gris-texto);
+        }
+
+        .fecha-boda i {
+            color: var(--dorado);
+            margin-right: 10px;
+        }
+
+        .separador-floral {
+            font-size: 24px;
+            color: var(--dorado);
+            margin: 30px 0;
+            letter-spacing: 15px;
+        }
+
+        .mensaje-bienvenida {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.3rem;
+            color: var(--gris-texto);
+            line-height: 1.8;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .mensaje-bienvenida .cita {
+            font-style: italic;
+            font-size: 1.1rem;
+        }
+
+        .mensaje-bienvenida .bendicion {
+            font-weight: 600;
+            color: var(--azul-petroleo);
+            margin-top: 15px;
+            display: block;
+        }
+
+        /* ============================================ */
+        /* CUENTA REGRESIVA                           */
+        /* ============================================ */
+        .cuenta-regresiva {
+            background: linear-gradient(180deg, white 0%, var(--gris-claro) 100%);
+        }
+
+        .contador {
+            max-width: 500px;
+            margin: 0 auto;
+        }
+
+        .contador-item {
+            background: white;
+            border-radius: 12px;
+            padding: 20px 10px;
+            box-shadow: 0 4px 20px var(--sombra);
+            border: 1px solid var(--dorado-claro);
+        }
+
+        .contador-item .numero {
+            display: block;
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 2.8rem;
+            font-weight: 700;
+            color: var(--azul-petroleo);
+            line-height: 1;
+        }
+
+        .contador-item .etiqueta {
+            font-size: 0.8rem;
+            font-weight: 300;
+            color: var(--gris-texto);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-top: 5px;
+            display: block;
+        }
+
+        /* ============================================ */
+        /* EVENTO                                     */
+        /* ============================================ */
+        .tarjeta-evento {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 8px 30px var(--sombra);
+            border: 1px solid var(--gris-claro);
+        }
+
+        .info-evento {
+            margin-top: 20px;
+        }
+
+        .item-evento {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            padding: 15px 0;
+            border-bottom: 1px solid var(--gris-claro);
+        }
+
+        .item-evento:last-child {
+            border-bottom: none;
+        }
+
+        .item-evento i {
+            font-size: 24px;
+            color: var(--dorado);
+            width: 40px;
+            text-align: center;
+        }
+
+        .item-evento h4 {
+            font-family: 'Cormorant Garamond', serif;
+            font-weight: 600;
+            font-size: 1.1rem;
+            color: var(--azul-petroleo);
+            margin: 0;
+        }
+
+        .item-evento p {
+            font-size: 0.95rem;
+            color: var(--gris-texto);
+            margin: 0;
+        }
+
+        /* ============================================ */
+        /* PADRES                                     */
+        /* ============================================ */
+        .padres .tarjeta-padres {
+            background: white;
+            border-radius: 16px;
+            padding: 30px 20px;
+            box-shadow: 0 4px 20px var(--sombra);
+            border: 1px solid var(--gris-claro);
+            transition: transform 0.3s ease;
+        }
+
+        .padres .tarjeta-padres:hover {
+            transform: translateY(-5px);
+        }
+
+        .padres .tarjeta-padres h4 {
+            font-family: 'Great Vibes', cursive;
+            font-size: 2.2rem;
+            color: var(--azul-petroleo);
+            margin-bottom: 5px;
+        }
+
+        .padres .tarjeta-padres .sub-titulo {
+            font-size: 0.9rem;
+            color: var(--gris-texto);
+            margin: 0;
+            font-weight: 300;
+        }
+
+        .padres .nombres-padres {
+            margin-top: 15px;
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.1rem;
+            color: var(--azul-petroleo);
+        }
+
+        .padres .nombres-padres .ampersand {
+            color: var(--dorado);
+            margin: 0 8px;
+        }
+
+        .padres .nombres-padres .fallecido {
+            font-size: 0.8rem;
+            color: var(--gris-texto);
+            font-style: italic;
+        }
+
+        /* ============================================ */
+        /* PADRINOS DE ARO                            */
+        /* ============================================ */
+        .padrinos-aro {
+            background: linear-gradient(180deg, white 0%, var(--gris-claro) 100%);
+        }
+
+        .tarjeta-padrino-aro {
+            background: white;
+            border-radius: 16px;
+            padding: 30px 20px;
+            box-shadow: 0 4px 20px var(--sombra);
+            border: 1px solid var(--dorado-claro);
+            transition: transform 0.3s ease;
+            max-width: 400px;
+            margin: 0 auto;
+        }
+
+        .tarjeta-padrino-aro:hover {
+            transform: translateY(-5px);
+        }
+
+        .tarjeta-padrino-aro .icono-padrino {
+            font-size: 36px;
+            color: var(--dorado);
+            margin-bottom: 15px;
+        }
+
+        .tarjeta-padrino-aro h4 {
+            font-family: 'Cormorant Garamond', serif;
+            font-weight: 700;
+            color: var(--azul-petroleo);
+            font-size: 1.4rem;
+            margin-bottom: 5px;
+        }
+
+        .tarjeta-padrino-aro p {
+            font-size: 0.95rem;
+            color: var(--gris-texto);
+            margin: 0;
+        }
+
+        .tarjeta-padrino-aro .rol {
+            font-size: 0.8rem;
+            color: var(--dorado);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-top: 10px;
+            display: block;
+        }
+
+        /* ============================================ */
+        /* UBICACIÓN                                  */
+        /* ============================================ */
+        .tarjeta-ubicacion {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 8px 30px var(--sombra);
+            border: 1px solid var(--gris-claro);
+        }
+
+        .tarjeta-ubicacion .direccion-completa {
+            background: var(--gris-claro);
+            border-radius: 12px;
+            padding: 20px;
+            margin: 20px 0;
+            text-align: left;
+        }
+
+        .tarjeta-ubicacion .direccion-completa p {
+            margin: 5px 0;
+            color: var(--azul-petroleo);
+            font-size: 0.95rem;
+        }
+
+        .tarjeta-ubicacion .direccion-completa i {
+            color: var(--dorado);
+            width: 25px;
+        }
+
+        .mapa-container {
+            border-radius: 12px;
+            overflow: hidden;
+            margin-bottom: 20px;
+        }
+
+        .mapa-container iframe {
+            display: block;
+            min-height: 250px;
+            width: 100%;
+        }
+
+        .btn-ubicacion {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: var(--dorado);
+            color: white;
+            padding: 12px 30px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(201, 169, 110, 0.3);
+        }
+
+        .btn-ubicacion:hover {
+            background: var(--azul-petroleo);
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        /* ============================================ */
+        /* CONFIRMACIÓN                               */
+        /* ============================================ */
+        .confirmacion {
+            background: linear-gradient(180deg, white 0%, var(--gris-claro) 100%);
+        }
+
+        .texto-confirmacion {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.2rem;
+            color: var(--gris-texto);
+            margin-bottom: 30px;
+        }
+
+        .btn-confirmar {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            background: #25d366;
+            color: white;
+            padding: 15px 40px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(37, 211, 102, 0.3);
+        }
+
+        .btn-confirmar:hover {
+            background: #1da851;
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        .btn-confirmar i {
+            font-size: 24px;
+        }
+
+        /* ============================================ */
+        /* FOOTER                                     */
+        /* ============================================ */
+        .footer {
+            background: var(--azul-petroleo);
+            color: white;
+            padding: 60px 20px 40px;
+            margin-top: 40px;
+        }
+
+        .anillos-footer {
+            font-size: 20px;
+            margin-bottom: 20px;
+        }
+
+        .anillos-footer i {
+            margin: 0 12px;
+        }
+
+        .anillos-footer i:first-child,
+        .anillos-footer i:last-child {
+            color: var(--dorado);
+        }
+
+        .texto-footer {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+
+        .texto-footer .agradecimiento {
+            font-size: 0.9rem;
+            opacity: 0.7;
+            margin-top: 5px;
+            display: block;
+        }
+
+        .texto-footer.small {
+            font-size: 0.9rem;
+            opacity: 0.6;
+            margin-top: 10px;
+        }
+
+        /* ============================================ */
+        /* RESPONSIVE                                 */
+        /* ============================================ */
+        @media (max-width: 768px) {
+            .sobre {
+                width: 220px;
+                height: 160px;
+            }
+            
+            .sobre-cuerpo {
+                height: 110px;
+            }
+            
+            .sobre-tapa {
+                height: 95px;
+            }
+            
+            .sobre-decoracion span {
+                font-size: 16px;
+            }
+            
+            .sobre-decoracion i {
+                font-size: 18px;
+            }
+            
+            .titulo-principal {
+                font-size: 2.5rem;
+            }
+            
+            .titulo-principal .grande {
+                font-size: 3.2rem;
+            }
+            
+            .titulo-principal .ampersand {
+                font-size: 2.2rem;
+                margin: 0 10px;
+            }
+            
+            .titulo-seccion {
+                font-size: 2rem;
+            }
+            
+            .contador-item .numero {
+                font-size: 2.2rem;
+            }
+            
+            .tarjeta-evento,
+            .tarjeta-ubicacion {
+                padding: 25px 20px;
+            }
+            
+            .seccion {
+                padding: 60px 0;
+            }
+            
+            .item-evento {
+                gap: 15px;
+            }
+            
+            .item-evento i {
+                font-size: 20px;
+                width: 30px;
+            }
+
+            .mensaje-bienvenida {
+                font-size: 1.1rem;
+                padding: 0 15px;
+            }
+        }
+
+        /* ============================================ */
+        /* PÉTALOS FLOTANTES                          */
+        /* ============================================ */
+        @keyframes caer-petalo {
+            0% {
+                transform: translateY(0) rotate(0deg) scale(1);
+                opacity: 0.3;
+            }
+            100% {
+                transform: translateY(110vh) rotate(720deg) scale(0.5);
+                opacity: 0;
+            }
+        }
+        
+        .petalo-flotante {
+            animation: caer-petalo linear infinite;
+            position: fixed;
+            pointer-events: none;
+            z-index: 999;
+        }
+    </style>
+</head>
+<body>
+    <!-- ============================================ -->
+    <!-- PANTALLA DE INICIO - SOBRE ANIMADO           -->
+    <!-- ============================================ -->
+    <div id="pantallaInicio" class="pantalla-inicio">
+        <div class="sobre-contenedor" onclick="abrirSobre()">
+            <div class="sobre" id="sobreAnimado">
+                <div class="sobre-tapa"></div>
+                <div class="sobre-cuerpo">
+                    <div class="sobre-decoracion">
+                        <i class="fas fa-ring"></i>
+                        <span>Diego & Gabriela</span>
+                        <i class="fas fa-ring"></i>
+                    </div>
+                </div>
+                <div class="sobre-sombra"></div>
+            </div>
+            <p class="texto-toca">Toca para abrir</p>
+        </div>
+        
+        <!-- Decoración de flores flotantes -->
+        <div class="flores-decoracion">
+            <i class="fas fa-leaf" style="--i:1; --x:10%; --y:20%; --d:8s;"></i>
+            <i class="fas fa-leaf" style="--i:2; --x:85%; --y:15%; --d:11s;"></i>
+            <i class="fas fa-leaf" style="--i:3; --x:20%; --y:70%; --d:13s;"></i>
+            <i class="fas fa-leaf" style="--i:4; --x:75%; --y:75%; --d:9s;"></i>
+            <i class="fas fa-leaf" style="--i:5; --x:50%; --y:90%; --d:12s;"></i>
+        </div>
+    </div>
+
+    <!-- ============================================ -->
+    <!-- CONTENIDO PRINCIPAL DE LA INVITACIÓN        -->
+    <!-- ============================================ -->
+    <div id="contenidoPrincipal" class="contenido-principal d-none">
+        
+        <!-- MÚSICA - Control flotante -->
+        <div class="control-musica" id="controlMusica" onclick="toggleMusica()">
+            <i class="fas fa-music"></i>
+        </div>
+
+        <!-- ===== SECCIÓN 1: BIENVENIDA ===== -->
+        <section id="bienvenida" class="seccion bienvenida">
+            <div class="container">
+                <div class="row justify-content-center">
+                    <div class="col-12 col-md-8 text-center">
+                        <div class="anillos-decorativos" data-aos="fade-down">
+                            <i class="fas fa-ring"></i>
+                            <i class="fas fa-heart" style="color: var(--dorado);"></i>
+                            <i class="fas fa-ring"></i>
+                        </div>
+                        
+                        <h1 class="titulo-principal" data-aos="fade-up">
+                            <span class="grande">Diego</span>
+                            <span class="ampersand">&</span>
+                            <span class="grande">Gabriela</span>
+                        </h1>
+                        
+                        <p class="fecha-boda" data-aos="fade-up" data-aos-delay="200">
+                            <i class="fas fa-calendar-alt"></i>
+                            18 de Julio, 2026
+                        </p>
+                        
+                        <div class="separador-floral" data-aos="fade-up" data-aos-delay="300">
+                            <span>◆</span>
+                            <span>✿</span>
+                            <span>◆</span>
+                        </div>
+                        
+                        <div class="mensaje-bienvenida" data-aos="fade-up" data-aos-delay="400">
+                            <p class="cita">
+                                "La pareja perfecta no es la que nunca tiene problemas,<br>
+                                sino la que a pesar de los obstáculos siempre está junta."
+                            </p>
+                            <p style="margin-top: 20px;">
+                                Quiero ser algo en tu vida, algo más que un instante,<br>
+                                algo más que una sombra y algo más que un afán.<br>
+                                Quiero que seamos juntos una huella imborrable,<br>
+                                un recuerdo constante y una sola verdad.<br>
+                                Quiero que nos amemos hoy, mañana y siempre.
+                            </p>
+                            <span class="bendicion">
+                                Con la bendición de Dios y nuestros padres.
+                            </span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== SECCIÓN 2: CUENTA REGRESIVA ===== -->
+        <section id="cuentaRegresiva" class="seccion cuenta-regresiva">
+            <div class="container">
+                <div class="row justify-content-center">
+                    <div class="col-12 text-center">
+                        <h2 class="titulo-seccion" data-aos="fade-up">Faltan</h2>
+                        
+                        <div class="contador row g-3 justify-content-center" data-aos="fade-up" data-aos-delay="100">
+                            <div class="col-3 col-md-2">
+                                <div class="contador-item">
+                                    <span class="numero" id="dias">00</span>
+                                    <span class="etiqueta">Días</span>
+                                </div>
+                            </div>
+                            <div class="col-3 col-md-2">
+                                <div class="contador-item">
+                                    <span class="numero" id="horas">00</span>
+                                    <span class="etiqueta">Horas</span>
+                                </div>
+                            </div>
+                            <div class="col-3 col-md-2">
+                                <div class="contador-item">
+                                    <span class="numero" id="minutos">00</span>
+                                    <span class="etiqueta">Minutos</span>
+                                </div>
+                            </div>
+                            <div class="col-3 col-md-2">
+                                <div class="contador-item">
+                                    <span class="numero" id="segundos">00</span>
+                                    <span class="etiqueta">Segundos</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== SECCIÓN 3: INFORMACIÓN DEL EVENTO ===== -->
+        <section id="evento" class="seccion evento">
+            <div class="container">
+                <div class="row justify-content-center">
+                    <div class="col-12 col-md-8">
+                        <div class="tarjeta-evento" data-aos="fade-up">
+                            <h2 class="titulo-seccion">Nuestra Boda Civil</h2>
+                            
+                            <div class="info-evento">
+                                <div class="item-evento" data-aos="fade-right">
+                                    <i class="fas fa-calendar-check"></i>
+                                    <div>
+                                        <h4>Fecha</h4>
+                                        <p>Sábado 18 de Julio de 2026</p>
+                                    </div>
+                                </div>
+                                
+                                <div class="item-evento" data-aos="fade-left">
+                                    <i class="fas fa-clock"></i>
+                                    <div>
+                                        <h4>Hora</h4>
+                                        <p>17:00 horas</p>
+                                    </div>
+                                </div>
+                                
+                                <div class="item-evento" data-aos="fade-right">
+                                    <i class="fas fa-map-marker-alt"></i>
+                                    <div>
+                                        <h4>Lugar</h4>
+                                        <p>Salón de Eventos "Santa Teresa"</p>
+                                    </div>
+                                </div>
+                                
+                                <div class="item-evento" data-aos="fade-left">
+                                    <i class="fas fa-location-dot"></i>
+                                    <div>
+                                        <h4>Dirección</h4>
+                                        <p>Ciudad Satélite, Plan 175,<br>Av. Hno. Eusebio Morales Nro. 1341</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== SECCIÓN 4: PADRES ===== -->
+        <section id="padres" class="seccion padres">
+            <div class="container">
+                <div class="row justify-content-center">
+                    <div class="col-12 text-center">
+                        <h2 class="titulo-seccion" data-aos="fade-up">Padres</h2>
+                        
+                        <div class="row g-4 justify-content-center">
+                            <div class="col-12 col-md-5" data-aos="fade-right">
+                                <div class="tarjeta-padres">
+                                    <h4>Diego</h4>
+                                    <p class="sub-titulo">Hijo de</p>
+                                    <div class="nombres-padres">
+                                        <span>José Romay Torrez</span>
+                                        <span class="ampersand">&</span>
+                                        <span>Elvira Rivera Espejo</span>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="col-12 col-md-5" data-aos="fade-left">
+                                <div class="tarjeta-padres">
+                                    <h4>Gabriela</h4>
+                                    <p class="sub-titulo">Hija de</p>
+                                    <div class="nombres-padres">
+                                        <span>Luis Cabrera Apaza</span>
+                                        <span class="fallecido">(†)</span>
+                                        <span class="ampersand">&</span>
+                                        <span>Judith Huarachi Ticona</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== SECCIÓN 5: PADRINOS DE ARO ===== -->
+        <section id="padrinos" class="seccion padrinos-aro">
+            <div class="container">
+                <div class="row justify-content-center">
+                    <div class="col-12 text-center">
+                        <h2 class="titulo-seccion" data-aos="fade-up">Padrinos de Aro</h2>
+                        
+                        <div class="row g-4 justify-content-center">
+                            <div class="col-12 col-md-6 col-lg-5" data-aos="fade-up">
+                                <div class="tarjeta-padrino-aro">
+                                    <div class="icono-padrino">
+                                        <i class="fas fa-ring"></i>
+                                    </div>
+                                    <h4>José Raúl Tudela López</h4>
+                                    <span class="rol">Padrino</span>
+                                </div>
+                            </div>
+                            
+                            <div class="col-12 col-md-6 col-lg-5" data-aos="fade-up" data-aos-delay="100">
+                                <div class="tarjeta-padrino-aro">
+                                    <div class="icono-padrino">
+                                        <i class="fas fa-ring"></i>
+                                    </div>
+                                    <h4>Ruth Roxana Romay Rivera</h4>
+                                    <span class="rol">Madrina</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== SECCIÓN 6: UBICACIÓN ===== -->
+        <section id="ubicacion" class="seccion ubicacion">
+            <div class="container">
+                <div class="row justify-content-center">
+                    <div class="col-12 col-md-8">
+                        <div class="tarjeta-ubicacion" data-aos="fade-up">
+                            <h2 class="titulo-seccion">Ubicación</h2>
+                            
+                            <div class="direccion-completa">
+                                <p><i class="fas fa-map-pin"></i> Salón de Eventos "Santa Teresa"</p>
+                                <p><i class="fas fa-location-dot"></i> Ciudad Satélite, Plan 175</p>
+                                <p><i class="fas fa-road"></i> Av. Hno. Eusebio Morales Nro. 1341</p>
+                                <p><i class="fas fa-clock"></i> Sábado 18 de Julio - 17:00 hrs</p>
+                            </div>
+                            
+                            <div class="mapa-container">
+                                <iframe 
+                                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3825.8576478595557!2d-68.1669537!3d-16.5005776!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x915edfba85ee1463%3A0x9c4c343ab5081f55!2sAv.%20Hno.%20Eusebio%20Morales%2C%20El%20Alto%2C%20Bolivia!5e0!3m2!1ses!2s!4v1234567890"
+                                    width="100%" 
+                                    height="300" 
+                                    style="border:0;" 
+                                    allowfullscreen="" 
+                                    loading="lazy">
+                                </iframe>
+                            </div>
+                            
+                            <div class="text-center">
+                                <a href="https://www.google.com/maps/dir//Av.+Hno.+Eusebio+Morales,+El+Alto,+Bolivia" target="_blank" class="btn-ubicacion">
+                                    <i class="fas fa-directions"></i>
+                                    Cómo llegar
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== SECCIÓN 7: CONFIRMACIÓN ===== -->
+        <section id="confirmacion" class="seccion confirmacion">
+            <div class="container">
+                <div class="row justify-content-center">
+                    <div class="col-12 col-md-8 text-center">
+                        <h2 class="titulo-seccion" data-aos="fade-up">Confirma tu asistencia</h2>
+                        
+                        <p class="texto-confirmacion" data-aos="fade-up">
+                            Agradecemos de antemano su grata asistencia
+                        </p>
+                        
+                        <a href="https://wa.me/59170000000?text=Hola%2C%20confirmo%20mi%20asistencia%20a%20la%20boda%20de%20Diego%20y%20Gabriela" 
+                           target="_blank" 
+                           class="btn-confirmar" 
+                           data-aos="fade-up" 
+                           data-aos-delay="200">
+                            <i class="fab fa-whatsapp"></i>
+                            Confirmar por WhatsApp
+                        </a>
+                        
+                        <div class="separador-floral" data-aos="fade-up" data-aos-delay="300">
+                            <span>◆</span>
+                            <span>✿</span>
+                            <span>◆</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== FOOTER ===== -->
+        <footer class="footer">
+            <div class="container text-center">
+                <div class="anillos-footer">
+                    <i class="fas fa-ring"></i>
+                    <i class="fas fa-heart" style="color: var(--dorado);"></i>
+                    <i class="fas fa-ring"></i>
+                </div>
+                <p class="texto-footer">
+                    Diego & Gabriela
+                    <span class="agradecimiento">Agradecemos de antemano su grata asistencia</span>
+                </p>
+                <p class="texto-footer small">
+                    El Alto, Julio de 2026
+                </p>
+            </div>
+        </footer>
+    </div>
+
+    <!-- ============================================ -->
+    <!-- SCRIPTS                                      -->
+    <!-- ============================================ -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        // ============================================
+        // CONFIGURACIÓN INICIAL
+        // ============================================
+        document.addEventListener('DOMContentLoaded', function() {
+            AOS.init({
+                duration: 800,
+                once: true,
+                offset: 100
+            });
+            
+            iniciarCuentaRegresiva();
+        });
+
+        // ============================================
+        // ANIMACIÓN DEL SOBRE
+        // ============================================
+        function abrirSobre() {
+            const sobre = document.getElementById('sobreAnimado');
+            const pantalla = document.getElementById('pantallaInicio');
+            const contenido = document.getElementById('contenidoPrincipal');
+            
+            sobre.classList.add('sobre-abierto');
+            
+            setTimeout(() => {
+                pantalla.classList.add('oculto');
+                contenido.classList.remove('d-none');
+                
+                // INICIAR MÚSICA AL ABRIR EL SOBRE
+                iniciarMusica();
+                
+                setTimeout(() => {
+                    document.getElementById('bienvenida').scrollIntoView({
+                        behavior: 'smooth'
+                    });
+                }, 300);
+            }, 800);
+        }
+
+        // ============================================
+        // CUENTA REGRESIVA
+        // ============================================
+        function iniciarCuentaRegresiva() {
+            const fechaBoda = new Date('July 18, 2026 17:00:00').getTime();
+            
+            function actualizarContador() {
+                const ahora = new Date().getTime();
+                const diferencia = fechaBoda - ahora;
+                
+                if (diferencia > 0) {
+                    const dias = Math.floor(diferencia / (1000 * 60 * 60 * 24));
+                    const horas = Math.floor((diferencia % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                    const minutos = Math.floor((diferencia % (1000 * 60 * 60)) / (1000 * 60));
+                    const segundos = Math.floor((diferencia % (1000 * 60)) / 1000);
+                    
+                    document.getElementById('dias').textContent = String(dias).padStart(2, '0');
+                    document.getElementById('horas').textContent = String(horas).padStart(2, '0');
+                    document.getElementById('minutos').textContent = String(minutos).padStart(2, '0');
+                    document.getElementById('segundos').textContent = String(segundos).padStart(2, '0');
+                }
+            }
+            
+            actualizarContador();
+            setInterval(actualizarContador, 1000);
+        }
+
+        // ============================================
+        // MÚSICA - FUNCIONALIDAD COMPLETA
+        // ============================================
+        let audio = null;
+        let musicaActiva = false;
+
+        function iniciarMusica() {
+            try {
+                // Crear elemento de audio con música desde URL
+                audio = new Audio('./feelit.mp3');
+                audio.loop = true; // Repetir automáticamente
+                audio.volume = 0.4; // Volumen al 40%
+                
+                // Intentar reproducir
+                audio.play().then(() => {
+                    musicaActiva = true;
+                    document.getElementById('controlMusica').classList.remove('off');
+                }).catch(error => {
+                    console.log('La reproducción automática fue bloqueada. Toca el botón de música.');
+                });
+            } catch (e) {
+                console.log('Error al cargar la música:', e);
+            }
+        }
+
+        function toggleMusica() {
+            const control = document.getElementById('controlMusica');
+            
+            if (!audio) {
+                iniciarMusica();
+                return;
+            }
+            
+            if (musicaActiva) {
+                audio.pause();
+                musicaActiva = false;
+                control.classList.add('off');
+            } else {
+                audio.play();
+                musicaActiva = true;
+                control.classList.remove('off');
+            }
+        }
+    </script>
+</body>
+</html>
